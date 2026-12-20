@@ -30,7 +30,9 @@ test("failed request can be retried without resetting filters", async ({
       : route.continue(),
   );
   await page.getByRole("button", { name: "7d", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("Usage data unavailable");
+  await expect(
+    page.getByRole("heading", { name: "Usage data unavailable" }),
+  ).toBeVisible();
   fail = false;
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(
